@@ -142,22 +142,21 @@ grep -E "^(length|nodes|edges):" PGGB_OUT_*/*.stats.yaml
 
 ### Quantitative Graph Statistics Comparison
 
-| Parameter Set (`-p`, `-s`, `-k`, `-l`) | Graph Length (bp) | Nodes | Edges | 2D Graph Topology Summary |
+| Parameter Set (`-p`, `-s`, `-k`, `-l`) | Final Graph Length (bp) | Total Nodes | Total Edges | 2D Graph Topology Summary |
 | --- | --- | --- | --- | --- |
-| **`p90_s5000_k51_b25000` (Default)** | `[INSERT_BP]` | `[INSERT_NODES]` | `[INSERT_EDGES]` | Clean linear backbone with 1 large central structural bubble |
-| **`p90_s5000_k75_b25000`** | `[INSERT_BP]` | `[INSERT_NODES]` | `[INSERT_EDGES]` | Clean linear backbone with 1 large central loop/bubble |
-| **`p90_s5000_k75_b5000`** | `[INSERT_BP]` | `[INSERT_NODES]` | `[INSERT_EDGES]` | Tangled multi-loop hairball with dense crossing edges |
-| **`p90_s1000_k51_b25000`** | `[INSERT_BP]` | `[INSERT_NODES]` | `[INSERT_EDGES]` | Mostly linear backbone with small localized loops |
-| **`p90_s1000_k51_b5000`** | `[INSERT_BP]` | `[INSERT_NODES]` | `[INSERT_EDGES]` | Highly tangled hairball with extensive internal crossings |
-| **`p90_s1000_k75_b25000`** | `[INSERT_BP]` | `[INSERT_NODES]` | `[INSERT_EDGES]` | Mostly linear with minor localized bubbles |
-| **`p90_s1000_k75_b5000`** | `[INSERT_BP]` | `[INSERT_NODES]` | `[INSERT_EDGES]` | Elongated multi-strand tangle with parallel loops |
-| **`p90_s1000_k25_b5000`** | `[INSERT_BP]` | `[INSERT_NODES]` | `[INSERT_EDGES]` | Compact, tightly knotted hairball (low k-mer specificity) |
-| **`p90_s1000_k100_b5000`** | `[INSERT_BP]` | `[INSERT_NODES]` | `[INSERT_EDGES]` | Stretched, simplified tangle (high k-mer specificity pruned noise) |
-| **`p75_s5000_k75_b25000`** | `[INSERT_BP]` | `[INSERT_NODES]` | `[INSERT_EDGES]` | Linear backbone with 1 major bubble and minor internal crossings |
-| **`p75_s5000_k75_b5000`** | `[INSERT_BP]` | `[INSERT_NODES]` | `[INSERT_EDGES]` | Dense diagonal hairball with many overlapping loops |
-| **`p75_s5000_k51_b25000`** | `[INSERT_BP]` | `[INSERT_NODES]` | `[INSERT_EDGES]` | Linear backbone with 1 major bubble and few internal chords |
-| **`p75_s5000_k51_b5000`** | `[INSERT_BP]` | `[INSERT_NODES]` | `[INSERT_EDGES]` | Complex multi-loop hairball |
-
+| **`p90_s5000_k51_b25000` (Default)** | `2,935,394` | `54,686` | `73,753` | Clean linear backbone with 1 large central structural bubble |
+| **`p90_s5000_k75_b25000`** | `3,050,776` | `39,815` | `53,632` | Clean linear backbone with 1 large central loop/bubble |
+| **`p90_s5000_k75_b5000`** | `2,995,201` | `43,826` | `59,038` | Tangled multi-loop hairball with dense crossing edges |
+| **`p90_s1000_k51_b25000`** | `3,244,554` | `29,964` | `40,338` | Mostly linear backbone with small localized loops |
+| **`p90_s1000_k51_b5000`** | `2,839,125` | `64,119` | `86,530` | Highly tangled hairball with extensive internal crossings |
+| **`p90_s1000_k75_b25000`** | `3,289,272` | `24,273` | `32,680` | Mostly linear with minor localized bubbles |
+| **`p90_s1000_k75_b5000`** | `2,994,183` | `45,046` | `60,707` | Elongated multi-strand tangle with parallel loops |
+| **`p90_s1000_k25_b5000`** | `2,861,079` | `60,078` | `81,153` | Compact, tightly knotted hairball (low k-mer specificity) |
+| **`p90_s1000_k100_b5000`** | `3,165,308` | `27,623` | `37,213` | Stretched, simplified tangle (high k-mer specificity pruned noise) |
+| **`p75_s5000_k75_b25000`** | `3,021,325` | `43,003` | `57,945` | Linear backbone with 1 major bubble and minor internal crossings |
+| **`p75_s5000_k75_b5000`** | `2,945,632` | `47,566` | `64,099` | Dense diagonal hairball with many overlapping loops |
+| **`p75_s5000_k51_b25000`** | `2,895,089` | `60,443` | `81,521` | Linear backbone with 1 major bubble and few internal chords |
+| **`p75_s5000_k51_b5000`** | `2,757,952` | `72,273` | `97,567` | Complex multi-loop hairball |
 ### 1D and 2D ODGI Visualizations
 
 #### Baseline Default (`-p 90 -s 5000 -k 51 -l 25000`)
