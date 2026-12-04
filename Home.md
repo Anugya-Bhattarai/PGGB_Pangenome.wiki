@@ -130,25 +130,6 @@ sbatch 03_run_pggb.sh
 scp -O -r "abhatt18@login.isaac.utk.edu:/lustre/isaac24/proj/UTK0505/abhatt18/analyses/pangenome/test4_pangenome_data/PGGB_OUT*" /home/anugya/Downloads/
 ```
 
-### Results
-
-*(Replace `<HASH>` with the actual hash string in your filenames, e.g., `pggb_input.fasta.bf3285f.417fcdf.e423415.smooth.final`)*
-
-| Parameter Set (`p_s_k_b`) | Output Directory | Final GFA & ODGI Graph Paths | MultiQC Report Path |
-| --- | --- | --- | --- |
-| **`p90_s5000_k51_b25000` (Default)** | `/lustre/isaac24/proj/UTK0505/abhatt18/analyses/pangenome/test4_pangenome_data/PGGB_OUT_p90_s5000_k51_b25000/` | `.../PGGB_OUT_p90_s5000_k51_b25000/pggb_input.fasta.<HASH>.smooth.final.gfa` (`*.og`) | `.../PGGB_OUT_p90_s5000_k51_b25000/multiqc_report.html` |
-| **`p90_s5000_k75_b25000`** | `/lustre/isaac24/proj/UTK0505/abhatt18/analyses/pangenome/test4_pangenome_data/PGGB_OUT_p90_s5000_k75_b25000/` | `.../PGGB_OUT_p90_s5000_k75_b25000/pggb_input.fasta.<HASH>.smooth.final.gfa` (`*.og`) | `.../PGGB_OUT_p90_s5000_k75_b25000/multiqc_report.html` |
-| **`p90_s5000_k75_b5000`** | `/lustre/isaac24/proj/UTK0505/abhatt18/analyses/pangenome/test4_pangenome_data/PGGB_OUT_p90_s5000_k75_b5000/` | `.../PGGB_OUT_p90_s5000_k75_b5000/pggb_input.fasta.<HASH>.smooth.final.gfa` (`*.og`) | `.../PGGB_OUT_p90_s5000_k75_b5000/multiqc_report.html` |
-| **`p90_s1000_k51_b25000`** | `/lustre/isaac24/proj/UTK0505/abhatt18/analyses/pangenome/test4_pangenome_data/PGGB_OUT_p90_s1000_k51_b25000/` | `.../PGGB_OUT_p90_s1000_k51_b25000/pggb_input.fasta.<HASH>.smooth.final.gfa` (`*.og`) | `.../PGGB_OUT_p90_s1000_k51_b25000/multiqc_report.html` |
-| **`p90_s1000_k51_b5000`** | `/lustre/isaac24/proj/UTK0505/abhatt18/analyses/pangenome/test4_pangenome_data/PGGB_OUT_p90_s1000_k51_b5000/` | `.../PGGB_OUT_p90_s1000_k51_b5000/pggb_input.fasta.<HASH>.smooth.final.gfa` (`*.og`) | `.../PGGB_OUT_p90_s1000_k51_b5000/multiqc_report.html` |
-| **`p90_s1000_k75_b25000`** | `/lustre/isaac24/proj/UTK0505/abhatt18/analyses/pangenome/test4_pangenome_data/PGGB_OUT_p90_s1000_k75_b25000/` | `.../PGGB_OUT_p90_s1000_k75_b25000/pggb_input.fasta.<HASH>.smooth.final.gfa` (`*.og`) | `.../PGGB_OUT_p90_s1000_k75_b25000/multiqc_report.html` |
-| **`p90_s1000_k75_b5000`** | `/lustre/isaac24/proj/UTK0505/abhatt18/analyses/pangenome/test4_pangenome_data/PGGB_OUT_p90_s1000_k75_b5000/` | `.../PGGB_OUT_p90_s1000_k75_b5000/pggb_input.fasta.<HASH>.smooth.final.gfa` (`*.og`) | `.../PGGB_OUT_p90_s1000_k75_b5000/multiqc_report.html` |
-| **`p90_s1000_k25_b5000`** | `/lustre/isaac24/proj/UTK0505/abhatt18/analyses/pangenome/test4_pangenome_data/PGGB_OUT_p90_s1000_k25_b5000/` | `.../PGGB_OUT_p90_s1000_k25_b5000/pggb_input.fasta.<HASH>.smooth.final.gfa` (`*.og`) | `.../PGGB_OUT_p90_s1000_k25_b5000/multiqc_report.html` |
-| **`p90_s1000_k100_b5000`** | `/lustre/isaac24/proj/UTK0505/abhatt18/analyses/pangenome/test4_pangenome_data/PGGB_OUT_p90_s1000_k100_b5000/` | `.../PGGB_OUT_p90_s1000_k100_b5000/pggb_input.fasta.<HASH>.smooth.final.gfa` (`*.og`) | `.../PGGB_OUT_p90_s1000_k100_b5000/multiqc_report.html` |
-| **`p75_s5000_k75_b25000`** | `/lustre/isaac24/proj/UTK0505/abhatt18/analyses/pangenome/test4_pangenome_data/PGGB_OUT_p75_s5000_k75_b25000/` | `.../PGGB_OUT_p75_s5000_k75_b25000/pggb_input.fasta.<HASH>.smooth.final.gfa` (`*.og`) | `.../PGGB_OUT_p75_s5000_k75_b25000/multiqc_report.html` |
-| **`p75_s5000_k75_b5000`** | `/lustre/isaac24/proj/UTK0505/abhatt18/analyses/pangenome/test4_pangenome_data/PGGB_OUT_p75_s5000_k75_b5000/` | `.../PGGB_OUT_p75_s5000_k75_b5000/pggb_input.fasta.<HASH>.smooth.final.gfa` (`*.og`) | `.../PGGB_OUT_p75_s5000_k75_b5000/multiqc_report.html` |
-| **`p75_s5000_k51_b25000`** | `/lustre/isaac24/proj/UTK0505/abhatt18/analyses/pangenome/test4_pangenome_data/PGGB_OUT_p75_s5000_k51_b25000/` | `.../PGGB_OUT_p75_s5000_k51_b25000/pggb_input.fasta.<HASH>.smooth.final.gfa` (`*.og`) | `.../PGGB_OUT_p75_s5000_k51_b25000/multiqc_report.html` |
-| **`p75_s5000_k51_b5000`** | `/lustre/isaac24/proj/UTK0505/abhatt18/analyses/pangenome/test4_pangenome_data/PGGB_OUT_p75_s5000_k51_b5000/` | `.../PGGB_OUT_p75_s5000_k51_b5000/pggb_input.fasta.<HASH>.smooth.final.gfa` (`*.og`) | `.../PGGB_OUT_p75_s5000_k51_b5000/multiqc_report.html` |
 
 ## Part 2: ODGI Graph Statistics & Visualizations
 
