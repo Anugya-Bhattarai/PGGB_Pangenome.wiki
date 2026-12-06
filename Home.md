@@ -161,6 +161,8 @@ grep -E "^(length|nodes|edges):" PGGB_OUT_*/*.stats.yaml
 ## Part 3: Linear Sequence Alignments (Persephone)
 
 # Transfer indexed FASTAs to local workstation
+
+```
 scp -O "abhatt18@login.isaac.utk.edu:/lustre/isaac24/proj/UTK0505/abhatt18/analyses/pangenome/test4_pangenome_data/*.fasta*" /home/anugya/Downloads/persephone_inputs/
 ```
 
@@ -168,7 +170,7 @@ scp -O "abhatt18@login.isaac.utk.edu:/lustre/isaac24/proj/UTK0505/abhatt18/analy
 
 ### Documented Structural Variants (Minimap2 in Persephone)
 
-<img width="1505" height="936" alt="Screenshot from 2026-12-06 17-13-52" src="https://github.com/user-attachments/assets/1505f57e-6236-4e0f-9ede-b6023946449b" />
+![Screenshot from 2026-12-06 17-13-52](https://github.com/user-attachments/assets/1505f57e-6236-4e0f-9ede-b6023946449b)
 
 
 - **Tracks & SDR Coordinates Visualized:**
@@ -193,7 +195,7 @@ scp -O "abhatt18@login.isaac.utk.edu:/lustre/isaac24/proj/UTK0505/abhatt18/analy
 
 From `/lustre/isaac24/proj/UTK0505/abhatt18/analyses/pangenome/test4_pangenome_data`:
 
-```text
+```
 /lustre/isaac24/proj/UTK0505/abhatt18/analyses/pangenome/test4_pangenome_data
 ├── 03_run_pggb.sh
 ├── combine_fastas.sh
