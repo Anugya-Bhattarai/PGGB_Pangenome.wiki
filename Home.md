@@ -4,7 +4,7 @@ Your Name: ANUGYA BHATTARAI
 
 Server: ISAAC-NG
 
-Repository URL: [INSERT_GITHUB_WIKI_URL]
+Repository URL: https://github.com/Anugya-Bhattarai/PGGB_Pangenome/wiki
 
 ## Biological Background & Data Overview
 
@@ -13,11 +13,7 @@ Repository URL: [INSERT_GITHUB_WIKI_URL]
 - **Source Data Directory:** `/lustre/isaac24/proj/UTK0505/test4_pangenome_data`
 - **Working Analysis Directory:** `/lustre/isaac24/proj/UTK0505/abhatt18/analyses/pangenome/test4_pangenome_data`
 - **Container Image:** `/lustre/isaac24/proj/UTK0505/abhatt18/analyses/pangenome/test4_pangenome_data/pggb_0.7.4--h9ee0642_0.sif` (`pggb v0.7.4`)
-- **Input Locus FASTA Files (`n = 4`):**
-  - `[INSERT_FASTA_1_FILENAME]`
-  - `[INSERT_FASTA_2_FILENAME]`
-  - `[INSERT_FASTA_3_FILENAME]`
-  - `[INSERT_FASTA_4_FILENAME]`
+
 
 ## Setup & Input Preparation
 
@@ -53,13 +49,6 @@ cat pggb_input.fasta.fai
 
 - **Concatenated multi-FASTA path:** `/lustre/isaac24/proj/UTK0505/abhatt18/analyses/pangenome/test4_pangenome_data/pggb_input.fasta`
 - **FASTA index path:** `/lustre/isaac24/proj/UTK0505/abhatt18/analyses/pangenome/test4_pangenome_data/pggb_input.fasta.fai`
-
-| Sequence / Haplotype Header | Sequence Length (bp) |
-| --- | --- |
-| `[INSERT_SEQ_1_ID]` | `[INSERT_SEQ_1_LEN]` |
-| `[INSERT_SEQ_2_ID]` | `[INSERT_SEQ_2_LEN]` |
-| `[INSERT_SEQ_3_ID]` | `[INSERT_SEQ_3_LEN]` |
-| `[INSERT_SEQ_4_ID]` | `[INSERT_SEQ_4_LEN]` |
 
 ## Part 1: Pangenome Graph Construction & Parameter Sweep (PGGB)
 
@@ -157,35 +146,7 @@ grep -E "^(length|nodes|edges):" PGGB_OUT_*/*.stats.yaml
 | **`p75_s5000_k75_b5000`** | `2,945,632` | `47,566` | `64,099` | Dense diagonal hairball with many overlapping loops |
 | **`p75_s5000_k51_b25000`** | `2,895,089` | `60,443` | `81,521` | Linear backbone with 1 major bubble and few internal chords |
 | **`p75_s5000_k51_b5000`** | `2,757,952` | `72,273` | `97,567` | Complex multi-loop hairball |
-### 1D and 2D ODGI Visualizations
 
-#### Baseline Default (`-p 90 -s 5000 -k 51 -l 25000`)
-- **2D Layout PNG:** `/lustre/isaac24/proj/UTK0505/abhatt18/analyses/pangenome/test4_pangenome_data/PGGB_OUT_p90_s5000_k51_b25000/pggb_input.fasta.<HASH>.smooth.final.og.lay.draw_multiqc.png`
-- **1D Viz PNG:** `/lustre/isaac24/proj/UTK0505/abhatt18/analyses/pangenome/test4_pangenome_data/PGGB_OUT_p90_s5000_k51_b25000/pggb_input.fasta.<HASH>.smooth.final.og.viz_multiqc.png`
-
-![p90_s5000_k51_b25000_2D]([INSERT_IMAGE_URL])
-![p90_s5000_k51_b25000_1D]([INSERT_IMAGE_URL])
-
-#### Block Length Contrast (`-l 5000` vs. `-l 25000` at `-p 90 -s 5000 -k 75`)
-- **2D Layout PNG (`-l 5000`):** `/lustre/isaac24/proj/UTK0505/abhatt18/analyses/pangenome/test4_pangenome_data/PGGB_OUT_p90_s5000_k75_b5000/pggb_input.fasta.<HASH>.smooth.final.og.lay.draw_multiqc.png`
-- **2D Layout PNG (`-l 25000`):** `/lustre/isaac24/proj/UTK0505/abhatt18/analyses/pangenome/test4_pangenome_data/PGGB_OUT_p90_s5000_k75_b25000/pggb_input.fasta.<HASH>.smooth.final.og.lay.draw_multiqc.png`
-
-![p90_s5000_k75_b5000_2D]([INSERT_IMAGE_URL])
-![p90_s5000_k75_b25000_2D]([INSERT_IMAGE_URL])
-
-#### K-mer Size Contrast (`-k 25` vs. `-k 51` vs. `-k 100` at `-p 90 -s 1000 -l 5000`)
-- **2D Layout PNG (`-k 25`):** `/lustre/isaac24/proj/UTK0505/abhatt18/analyses/pangenome/test4_pangenome_data/PGGB_OUT_p90_s1000_k25_b5000/pggb_input.fasta.<HASH>.smooth.final.og.lay.draw_multiqc.png`
-- **2D Layout PNG (`-k 51`):** `/lustre/isaac24/proj/UTK0505/abhatt18/analyses/pangenome/test4_pangenome_data/PGGB_OUT_p90_s1000_k51_b5000/pggb_input.fasta.<HASH>.smooth.final.og.lay.draw_multiqc.png`
-- **2D Layout PNG (`-k 100`):** `/lustre/isaac24/proj/UTK0505/abhatt18/analyses/pangenome/test4_pangenome_data/PGGB_OUT_p90_s1000_k100_b5000/pggb_input.fasta.<HASH>.smooth.final.og.lay.draw_multiqc.png`
-
-![p90_s1000_k25_b5000_2D]([INSERT_IMAGE_URL])
-![p90_s1000_k51_b5000_2D]([INSERT_IMAGE_URL])
-![p90_s1000_k100_b5000_2D]([INSERT_IMAGE_URL])
-
-#### Mapping Identity Contrast (`-p 75` vs. `-p 90` at `-s 5000 -k 51 -l 25000`)
-- **2D Layout PNG (`-p 75`):** `/lustre/isaac24/proj/UTK0505/abhatt18/analyses/pangenome/test4_pangenome_data/PGGB_OUT_p75_s5000_k51_b25000/pggb_input.fasta.<HASH>.smooth.final.og.lay.draw_multiqc.png`
-
-![p75_s5000_k51_b25000_2D]([INSERT_IMAGE_URL])
 
 ### Parameter Sweep Observations
 
@@ -193,24 +154,11 @@ grep -E "^(length|nodes|edges):" PGGB_OUT_*/*.stats.yaml
   - Minimum block length (`-l`) has the most dramatic effect on topology: `-l 5000` produces tangled "hairballs" with numerous long-range crossing edges, whereas `-l 25000` collapses repetitive noise into a clean linear backbone with 1–2 major structural bubbles representing the diverged ZW sex-determining locus.
   - Reducing segment length (`-s 5000` to `-s 1000`) increases sensitivity to local rearrangements, adding smaller secondary loops even when `-l 25000` is used.
   - Increasing Mash k-mer size (`-k 25` $\rightarrow$ `51` $\rightarrow$ `75` $\rightarrow$ `100`) under `-l 5000` progressively untangles the graph by requiring longer exact seeds and pruning spurious repeat cross-alignments.
-- **Quantitative Trends (Base Pairs, Nodes, Edges):**
-  - `[INSERT_OBSERVATION_FROM_STATS_YAML: e.g., Under -l 5000, node count increases from X to Y and edge count increases from A to B because repetitive sequences are split into many short, highly connected nodes, while total unique graph bp decreases slightly due to repeat collapse.]`
+
 - **Graph Complexity vs. Biological Information:**
   - Permissive thresholds (`-l 5000`, `-k 25`, `-p 75`) maximize alignment sensitivity but obscure true locus-level structural variants inside transposable element (TE) tangles. Default parameters (`p90_s5000_k51_b25000`) filter out short repetitive homologies while preserving true biological divergence as interpretable bubbles.
 
 ## Part 3: Linear Sequence Alignments (Persephone)
-
-Index individual assembly FASTA files on ISAAC-NG and transfer them to local desktop for upload into Persephone (`https://persephonesoft.com/free-web-version-persephone/`):
-
-```bash
-cd /lustre/isaac24/proj/UTK0505/abhatt18/analyses/pangenome/test4_pangenome_data
-module load samtools
-
-for f in *.fasta; do
-    if [[ "$f" != "pggb_input.fasta" ]]; then
-        samtools faidx "$f"
-    fi
-done
 
 # Transfer indexed FASTAs to local workstation
 scp -O "abhatt18@login.isaac.utk.edu:/lustre/isaac24/proj/UTK0505/abhatt18/analyses/pangenome/test4_pangenome_data/*.fasta*" /home/anugya/Downloads/persephone_inputs/
@@ -218,25 +166,28 @@ scp -O "abhatt18@login.isaac.utk.edu:/lustre/isaac24/proj/UTK0505/abhatt18/analy
 
 ### Results
 
-- **Local Persephone Input Files:**
-  - `/home/anugya/Downloads/persephone_inputs/[INSERT_FASTA_1_FILENAME]` (and `.fai`)
-  - `/home/anugya/Downloads/persephone_inputs/[INSERT_FASTA_2_FILENAME]` (and `.fai`)
-  - `/home/anugya/Downloads/persephone_inputs/[INSERT_FASTA_3_FILENAME]` (and `.fai`)
-  - `/home/anugya/Downloads/persephone_inputs/[INSERT_FASTA_4_FILENAME]` (and `.fai`)
-
 ### Documented Structural Variants (Minimap2 in Persephone)
 
-![Persephone_Minimap2_Alignments]([INSERT_PERSEPHONE_SCREENSHOT_URL])
+<img width="1505" height="936" alt="Screenshot from 2026-12-06 17-13-52" src="https://github.com/user-attachments/assets/1505f57e-6236-4e0f-9ede-b6023946449b" />
 
-- **Structural Variant 1 — Large Presence/Absence Variation (PAV) / Hemizygous Insertion (`[INSERT_COORDINATES_AND_TRACKS]`):**
-  - **Observation:** `[INSERT_OBSERVATION: e.g., A ~X kb segment present in Haplotype A has no corresponding Minimap2 alignment in Haplotype B, flanked by collinear syntenic regions.]`
-  - **Biological Interpretation:** `[INSERT_INTERPRETATION: e.g., Consistent with the female-specific W-linked sex-determining insertion present in single copy in ZW females and absent in ZZ males.]`
-- **Structural Variant 2 — Inversion (`[INSERT_COORDINATES_AND_TRACKS]`):**
-  - **Observation:** `[INSERT_OBSERVATION: e.g., Crossing ("X-shaped") Minimap2 alignment ribbons across a ~X kb interval indicating reversed sequence orientation between haplotypes.]`
-  - **Biological Interpretation:** `[INSERT_INTERPRETATION: e.g., Chromosomal inversions suppress homologous recombination between Z and W haplotypes, maintaining linkage of sex-determining alleles.]`
-- **Structural Variant 3 — Inter-chromosomal Translocation / Dispersed Duplication (`[INSERT_COORDINATES_AND_TRACKS]`):**
-  - **Observation:** `[INSERT_OBSERVATION: e.g., Homologous blocks of the sex-determining locus align to non-homologous chromosomes/scaffolds across species while flanking regions stay on ancestral Chr 3.]`
-  - **Biological Interpretation:** `[INSERT_INTERPRETATION: e.g., Reflects translocation of the sex-determining cassette from its ancestral Chromosome 3 position to a different chromosome.]`
+
+- **Tracks & SDR Coordinates Visualized:**
+  - **Green Ash (*Fraxinus pennsylvanica*):** `GreenAsh_hap1_Chr17.fasta / Chr17` (`35,086,213 bp`); SDR track `25,432,000–26,405,000 bp` (`24` annotated features)
+  - **White Ash (*Fraxinus americana*):** `WhiteAsh_hap1_Chr17.fasta / Chr17` (`36,267,714 bp`); SDR track `26,335,000–27,288,000 bp` (`22` annotated features)
+  - **Carolina Ash (*Fraxinus caroliniana*):** `CarolinaAsh_hap1_Chr15.fasta / Chr15` (`~18.0 Mb`); SDR track `8,900,000–9,900,000 bp` (`19` annotated features)
+  - **Oregon Ash (*Fraxinus latifolia*):** `OregonAsh_hap1_Chr08.fasta / Chr08` (`~22.3 Mb`); SDR track `12,591,000–14,271,000 bp` (`42` annotated features)
+
+- **Structural Variant 1 — Inter-chromosomal Translocation & Chromosome Fission/Fusion (`Chr17` vs. `Chr15` vs. `Chr08`):**
+  - **Observation:** Green Ash and White Ash retain the SDR on homologous `Chr17` (`~35.1–36.3 Mb`), whereas in Carolina Ash (`Chr15`, `~18.0 Mb`) and Oregon Ash (`Chr08`, `~22.3 Mb`), the SDR resides on completely different, much shorter chromosomes. Dense, overlapping red and blue alignment ribbons connect the entire ~36 Mb `Chr17` of White Ash into the ~18 Mb `Chr15` of Carolina Ash, and further shift across `Chr08` in Oregon Ash.
+  - **Biological Interpretation:** Reflects evolutionary chromosome rearrangements alongside mobility of the *Fraxinus* sex-determining locus across non-homologous chromosomes from its ancestral position.
+
+- **Structural Variant 2 — Large Chromosomal Inversions (`Chr17` vs. `Chr15` and `Chr15` vs. `Chr08`):**
+  - **Observation:** Across every pairwise comparison—especially between White Ash `Chr17` and Carolina Ash `Chr15`, and between Carolina Ash `Chr15` and Oregon Ash `Chr08`—large bundles of red (inverted/reverse-complement) ribbons cross over blue (forward/collinear) ribbons in wide "X" patterns spanning megabase-scale intervals.
+  - **Biological Interpretation:** Large-scale inversions rearrange synteny blocks between species and suppress homologous recombination around the sex-determining locus, locking sex-linked genes into a non-recombining haplotype.
+
+- **Structural Variant 3 — SDR Expansion / Presence-Absence & Copy-Number Variation (`OregonAsh_hap1_Chr08: 12.59–14.27 Mb` vs. `GreenAsh / WhiteAsh / CarolinaAsh`):**
+  - **Observation:** While the SDR spans `~0.95–1.00 Mb` with `19–24` annotated gene features in Green Ash (`973 kb`, `24` features), White Ash (`953 kb`, `22` features), and Carolina Ash (`1,000 kb`, `19` features), the Oregon Ash SDR expands to **`1.68 Mb`** (`12,591,000–14,271,000 bp`) and nearly doubles in gene/feature count to **`42` features**, accompanied by crisscrossing local ribbons (tandem/dispersed duplications and insertions) within the SDR window.
+  - **Biological Interpretation:** Demonstrates rapid structural turnover, transposable element accumulation, and local gene duplication/insertion within the non-recombining sex-determining region across *Fraxinus* lineages.
 
 ## Directory Structure
 
@@ -269,4 +220,14 @@ From `/lustre/isaac24/proj/UTK0505/abhatt18/analyses/pangenome/test4_pangenome_d
 
 ## Part 4: Reflection
 
-> Pangenomes are sometimes advertised as a panacea for solving reference bias. But
+> **1. Pangenomes are sometimes advertised as a panacea for solving reference bias. But are they really? What do your parameter sweeps with PGGB tell you about complex kinds of variation, i.e., translocations between chromosomes.**
+
+Pangenome graphs significantly reduce single-reference bias at the local scale, but our PGGB parameter sweep and Persephone whole-chromosome alignments demonstrate that they are far from a universal panacea—particularly when dealing with repeat-rich plant genomes and inter-chromosomal translocations. In a linear reference workflow, mapping reads from Oregon Ash (`Chr08`) or Carolina Ash (`Chr15`) onto a Green Ash (`Chr17`) reference results in unmapped reads, soft-clipping, or false variant calls across the ~1.68 Mb expanded sex-determining region (SDR) because divergent W-linked insertions and structural rearrangements lack collinear coordinates. By representing all four *Fraxinus* SDR haplotypes simultaneously in a sequence graph, PGGB captures shared syntenic sequence as a conserved backbone while encoding lineage-specific insertions, deletions, and inversions as bubbles. However, our parameter sweep revealed that whether those bubbles reflect true biological variation or computational artifacts depends heavily on alignment thresholds. 
+
+> **2. Given what you learned about haplotype-resolved genomes, does it matter if you use haplotype-resolved (2 phased haplotypes) or primary (unphased, single-haplotype assemblies) for building a pangenome? Why or why not?**
+
+Using haplotype-resolved assemblies rather than collapsed primary assemblies is essential for building accurate pangenomes, especially in dioecious organisms with heteromorphic or hemizygous sex chromosomes like North American *Fraxinus* species. Because *Fraxinus* operates under a ZW sex-determination system where females carry a single-copy W-linked insertion that is completely absent in ZZ males, an unphased primary assembly algorithm forces two divergent homologous chromosomes into a single mosaic consensus sequence. During primary contig collapsing or haplotig purging, the hemizygous W-specific sex-determining region can either be discarded into alternate contigs (erasing the sex-determining locus from the primary representation entirely) or stitched into a chimeric Z/W sequence that never exists in nature. When such unphased primary assemblies are fed into PGGB, true presence/absence bubbles between Z and W haplotypes are lost, allele frequencies are distorted, and artificial breakpoints are introduced into the graph paths. Haplotype-resolved assemblies preserve the true biological continuity of each phased chromosome (`hap1` and `hap2`), allowing the pangenome graph to cleanly separate Z and W haplotypes as distinct traversable paths and accurately represent structural heterozygosity.
+
+> **3. In an ideal scenario, would a pangenome benefit your work? Why or why not?**
+
+In an ideal scenario, a graph-based pangenome would substantially benefit my research on plant pathogen genomics and effector evolution (such as in *Plasmopara viticola*). Just as the *Fraxinus* sex-determining region undergoes rapid expansion (`0.95 Mb` to `1.68 Mb`), gene duplication (`19` to `42` features), and chromosomal translocation within repeat-rich neighborhoods, filamentous plant pathogens organize their virulence effectors inside dynamic, TE-rich genomic compartments that evolve via presence/absence variation, copy-number expansion, and ectopic recombination. Relying on a single linear reference genome blinds population studies to novel effector alleles that are absent from the reference isolate and creates severe mapping bias in hyper-variable regions. A locus-level or chromosome-level pangenome graph built from haplotype-resolved long-read assemblies across diverse pathogen isolates would allow me to map population resequencing data directly onto all known effector haplotypes simultaneously, track horizontal or ectopic movement of effector clusters, and quantify structural selection without reference bias. At the same time, this exercise highlighted practical caveats I would need to manage in my own work: because pathogen genomes are heavily enriched in repetitive transposable elements, building a clean pangenome graph requires careful repeat-aware parameter tuning (such as setting `-l` above average TE length and optimizing `-k` and `-p`) alongside well-curated, phased assemblies so that repetitive noise does not obscure true virulence variation.
